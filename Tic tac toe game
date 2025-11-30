@@ -1,0 +1,91 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+
+    while (1) {
+
+        char b1='1', b2='2', b3='3';
+        char b4='4', b5='5', b6='6';
+        char b7='7', b8='8', b9='9';
+        char p = 'X';
+        int m;
+
+        while (1) {
+
+            // Print game board
+            printf("\n %c | %c | %c \n", b1,b2,b3);
+            printf("---+---+---\n");
+            printf(" %c | %c | %c \n", b4,b5,b6);
+            printf("---+---+---\n");
+            printf(" %c | %c | %c \n\n", b7,b8,b9);
+
+            // Get input as STRING to block decimals
+            char input[20];
+            printf("Player %c, enter position (1-9): ", p);
+            scanf("%s", input);
+
+            // Validate: must be EXACTLY one digit from '1' to '9'
+            if (strlen(input) != 1 || input[0] < '1' || input[0] > '9') {
+                printf("Invalid Input! Only whole numbers 1-9 are allowed.\n");
+                continue;
+            }
+
+            // Convert char → int
+            m = input[0] - '0';
+
+            // Update board
+            if (m == 1 && b1=='1') b1 = p;
+            else if (m == 2 && b2=='2') b2 = p;
+            else if (m == 3 && b3=='3') b3 = p;
+            else if (m == 4 && b4=='4') b4 = p;
+            else if (m == 5 && b5=='5') b5 = p;
+            else if (m == 6 && b6=='6') b6 = p;
+            else if (m == 7 && b7=='7') b7 = p;
+            else if (m == 8 && b8=='8') b8 = p;
+            else if (m == 9 && b9=='9') b9 = p;
+            else {
+                printf("Invalid move! Position not available.\n");
+                continue;
+            }
+
+            // Win conditions
+            if ((b1==p && b2==p && b3==p) ||
+                (b4==p && b5==p && b6==p) ||
+                (b7==p && b8==p && b9==p) ||
+                (b1==p && b4==p && b7==p) ||
+                (b2==p && b5==p && b8==p) ||
+                (b3==p && b6==p && b9==p) ||
+                (b1==p && b5==p && b9==p) ||
+                (b3==p && b5==p && b7==p)) {
+
+                printf("\nPlayer %c wins!\n", p);
+                break;
+            }
+
+            // Draw condition
+            if (b1!='1' && b2!='2' && b3!='3' &&
+                b4!='4' && b5!='5' && b6!='6' &&
+                b7!='7' && b8!='8' && b9!='9') {
+
+                printf("\nIt's a draw!\n");
+                break;
+            }
+
+            // Switch player
+            p = (p == 'X') ? 'O' : 'X';
+        }
+
+        // Play again?
+        char again;
+        printf("\nDo you want to play again? (y/n): ");
+        scanf(" %c", &again);
+
+        if (again != 'y' && again != 'Y') {
+            printf("Thanks for playing!\n");
+            break;
+        }
+    }
+
+    return 0;
+}
